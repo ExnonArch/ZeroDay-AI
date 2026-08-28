@@ -1,0 +1,53 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment Variables & API Keys (CRITICAL)
+.env
+.env.*
+!.env.example
+
+# SQLite Databases & Local Logs
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+venv/
+node_modules/
+
+# Distribution / Packaging
+build/
+developer-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+*.egg-info/
+
+# Unit Test & Coverage Artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.cache/
+
+# IDEs & Code Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating System Files
+.DS_Store
+Thumbs.db

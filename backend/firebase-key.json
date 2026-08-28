@@ -1,0 +1,15 @@
+//This is Demo Key Get It From FireStore
+
+{
+  "type": "service_account",
+  "project_id": "Your_ID",
+  "private_key_id": "Your_Key",
+  "private_key": "-----BEGIN PRIVATE KEY-----\Your_Key",
+  "client_email": "firebase-ID.com",
+  "client_id": "Client_ID",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x789/firebase-adminsdk-ID.com",
+  "universe_domain": "googleapis.com"
+}

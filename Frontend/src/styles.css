@@ -1,0 +1,617 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-threat: var(--threat);
+  --color-threat-foreground: var(--threat-foreground);
+  --color-agent: var(--agent);
+  --color-agent-foreground: var(--agent-foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Navy Trust — deep navy enterprise palette */
+  --background: oklch(0.19 0.062 265);
+  --foreground: oklch(0.955 0.012 250);
+  --surface: oklch(0.245 0.062 262);
+  --surface-2: oklch(0.295 0.062 260);
+
+  --card: oklch(0.245 0.062 262);
+  --card-foreground: oklch(0.955 0.012 250);
+  --popover: oklch(0.225 0.062 263);
+  --popover-foreground: oklch(0.955 0.012 250);
+
+  --primary: oklch(0.66 0.105 245);
+  --primary-foreground: oklch(0.17 0.06 265);
+
+  --secondary: oklch(0.32 0.055 260);
+  --secondary-foreground: oklch(0.955 0.012 250);
+
+  --muted: oklch(0.31 0.05 261);
+  --muted-foreground: oklch(0.735 0.035 253);
+
+  --accent: oklch(0.35 0.062 258);
+  --accent-foreground: oklch(0.96 0.012 250);
+
+  --destructive: oklch(0.62 0.19 22);
+  --destructive-foreground: oklch(0.98 0.005 250);
+
+  --success: oklch(0.72 0.13 168);
+  --success-foreground: oklch(0.17 0.06 265);
+  --warning: oklch(0.8 0.14 82);
+  --warning-foreground: oklch(0.17 0.06 265);
+  --threat: oklch(0.62 0.19 22);
+  --threat-foreground: oklch(0.98 0.005 250);
+  --agent: oklch(0.78 0.09 232);
+  --agent-foreground: oklch(0.17 0.06 265);
+
+  --border: oklch(0.32 0.055 260);
+  --input: oklch(0.34 0.055 260);
+  --ring: oklch(0.66 0.105 245);
+
+  --chart-1: oklch(0.66 0.105 245);
+  --chart-2: oklch(0.72 0.13 168);
+  --chart-3: oklch(0.62 0.19 22);
+  --chart-4: oklch(0.82 0.08 232);
+  --chart-5: oklch(0.8 0.14 82);
+
+  --sidebar: oklch(0.215 0.062 265);
+  --sidebar-foreground: oklch(0.94 0.012 250);
+  --sidebar-primary: oklch(0.66 0.105 245);
+  --sidebar-primary-foreground: oklch(0.17 0.06 265);
+  --sidebar-accent: oklch(0.29 0.058 261);
+  --sidebar-accent-foreground: oklch(0.96 0.012 250);
+  --sidebar-border: oklch(0.31 0.055 260);
+  --sidebar-ring: oklch(0.66 0.105 245);
+
+  --gradient-hero: linear-gradient(
+    140deg,
+    color-mix(in oklab, var(--primary) 26%, transparent),
+    color-mix(in oklab, var(--agent) 14%, transparent)
+  );
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--agent));
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent),
+    0 16px 40px -22px color-mix(in oklab, var(--primary) 60%, transparent);
+  --shadow-panel: 0 24px 60px -40px oklch(0 0 0 / 0.95);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(
+      1100px 620px at 50% -20%,
+      color-mix(in oklab, var(--primary) 14%, transparent),
+      transparent
+    );
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+}
+
+@utility panel {
+  position: relative;
+  background-color: color-mix(in oklab, var(--surface) 78%, transparent);
+  border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+  border-radius: var(--radius-2xl);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-panel);
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  /* gradient hairline along the top edge */
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 12%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--primary) 70%, transparent),
+      color-mix(in oklab, var(--agent) 60%, transparent),
+      transparent
+    );
+    opacity: 0.6;
+    transition: opacity 0.28s ease, inset-inline 0.28s ease;
+    pointer-events: none;
+  }
+  &:hover {
+    border-color: color-mix(in oklab, var(--primary) 42%, transparent);
+    box-shadow:
+      var(--shadow-panel),
+      0 20px 46px -32px color-mix(in oklab, var(--primary) 70%, transparent);
+  }
+  &:hover::before {
+    opacity: 1;
+    inset-inline: 0%;
+  }
+}
+
+@utility bento-tile {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in oklab, var(--surface) 72%, transparent);
+  border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+  border-radius: var(--radius-3xl);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-panel);
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+  &:hover {
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    transform: translateY(-2px);
+  }
+}
+
+@utility grid-lines {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--border) 55%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--border) 55%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 44px 44px;
+}
+
+@utility text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-ring {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility scan-line {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--primary) 90%, transparent),
+      transparent
+    );
+    animation: scanmove 3.2s linear infinite;
+  }
+}
+
+@keyframes scanmove {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(320px);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+@utility live-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+/* ---------------- Enhanced visual effects ---------------- */
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(5%, 3%, 0) scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ring-ping {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* Ambient aurora blobs behind the app */
+@utility aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 9999px;
+    filter: blur(120px);
+    animation: aurora-drift 18s ease-in-out infinite;
+  }
+  &::before {
+    top: -22vw;
+    left: -12vw;
+    background: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--primary) 42%, transparent),
+      transparent 68%
+    );
+  }
+  &::after {
+    bottom: -26vw;
+    right: -14vw;
+    background: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--agent) 34%, transparent),
+      transparent 68%
+    );
+    animation-delay: -8s;
+  }
+}
+
+/* Animated gradient hairline at the top of a tile */
+@utility tile-edge {
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--primary) 80%, transparent),
+      color-mix(in oklab, var(--agent) 70%, transparent),
+      transparent
+    );
+    opacity: 0.7;
+  }
+}
+
+/* Diagonal light sweep on hover */
+@utility sheen-hover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--foreground) 12%, transparent),
+      transparent
+    );
+    transform: translateX(-120%) skewX(-18deg);
+    pointer-events: none;
+  }
+  &:hover::after {
+    animation: sheen 0.9s ease-out;
+  }
+}
+
+@utility lift-hover {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      var(--shadow-panel),
+      0 22px 50px -30px color-mix(in oklab, var(--primary) 75%, transparent);
+    border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+  }
+}
+
+@utility rise-in {
+  animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@utility pulse-ring {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid color-mix(in oklab, var(--success) 70%, transparent);
+    animation: ring-ping 2.2s ease-out infinite;
+  }
+}
+
+/* Stagger children entrance: apply to a grid/list wrapper */
+@utility stagger-in {
+  & > * {
+    animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  & > *:nth-child(1) { animation-delay: 0.04s; }
+  & > *:nth-child(2) { animation-delay: 0.09s; }
+  & > *:nth-child(3) { animation-delay: 0.14s; }
+  & > *:nth-child(4) { animation-delay: 0.19s; }
+  & > *:nth-child(5) { animation-delay: 0.24s; }
+  & > *:nth-child(6) { animation-delay: 0.29s; }
+  & > *:nth-child(7) { animation-delay: 0.34s; }
+  & > *:nth-child(8) { animation-delay: 0.39s; }
+}
+
+/* Nicer scrollbars inside panels */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--primary) 45%, transparent) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Live telemetry ticker (bottom status bar) */
+@keyframes zeo-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: zeo-ticker-scroll 38s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* ---------------- Structural lines ---------------- */
+
+/* Gradient hairline divider: <div class="hairline" /> */
+@utility hairline {
+  height: 1px;
+  width: 100%;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--border) 90%, transparent) 12%,
+    color-mix(in oklab, var(--primary) 55%, transparent) 50%,
+    color-mix(in oklab, var(--border) 90%, transparent) 88%,
+    transparent
+  );
+}
+
+/* Trailing rule after a heading: wrap heading + <span class="rule-line" /> in a flex row */
+@utility rule-line {
+  flex: 1 1 0%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--border) 95%, transparent),
+    transparent
+  );
+}
+
+/* Faint vertical guide lines framing the page content */
+@utility page-guides {
+  position: relative;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in oklab, var(--border) 80%, transparent) 8%,
+      color-mix(in oklab, var(--border) 80%, transparent) 92%,
+      transparent
+    );
+    opacity: 0.55;
+  }
+  &::before {
+    left: 0;
+  }
+  &::after {
+    right: 0;
+  }
+}
+
+/* Blueprint grid wash, very subtle — for page backdrops */
+@utility blueprint {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--border) 32%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--border) 32%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 56px 56px;
+  mask-image: radial-gradient(120% 90% at 50% 0%, black, transparent 78%);
+}
+
+/* Animated underline that sweeps in on hover */
+@utility underline-sweep {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}

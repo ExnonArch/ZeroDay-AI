@@ -1,0 +1,11 @@
+1)Run "pip install -r requirements.txt" while in frontend folder to Download All modules
+2)Run "python -m venv my_project_folder" in backend folder
+3)Open 2 CMD And go to "cd frontend" in one and "cd backend" in other one
+4)run "python main.py" in backend folder
+5)than when ZeroDay-AI start than type "server" and let them running in background
+Note: You must have NPM in your meachine if not download from browser
+6)In frontend folder type "npm run build" for building
+7)than type "npm run dev" to start
+Note: Leave Both Running in background
+Critical Note :"You Not have to Go to http://localhost:8080/ but you must enter "http://localhost:8080/overview" to start Frontend"
+8)than start using ai or website
